@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Dart Tahtası</title>
+<style>
+body {
+  background:#1a1a1a;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+}
+
+#board {
+  width:300px;
+  height:300px;
+  border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,
+      #000 0 20px,
+      #444 20px 40px);
+  margin:20px auto;
+  position:relative;
+  cursor:crosshair;
+}
+
+#dog {
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  border:3px solid white;
+}
+
+.dart {
+  width:20px;
+  height:20px;
+  position:absolute;
+  transform:translate(-50%,-50%);
+}
+</style>
+</head>
+
+<body>
+
+<h2>Dart Tahtası</h2>
+
+<div id="board">
+  <img id="dog" src="kopek.jpg">
+</div>
+
+<h3>Kadir</h3>
+
+<script>
+const board = document.getElementById("board");
+
+board.addEventListener("click", function(e) {
+  const rect = board.getBoundingClientRect();
+
+  const x = e.clientX - rect.left;
+  const y = e.clientY - rect.top;
+
+  const dart = document.createElement("img");
+  dart.src = "https://cdn-icons-png.flaticon.com/512/616/616554.png";
+  dart.className = "dart";
+  dart.style.left = x + "px";
+  dart.style.top = y + "px";
+
+  board.appendChild(dart);
+});
+</script>
+
+</body>
+</html>
